@@ -79,7 +79,7 @@
 
   /* ===== PAGE HERO ===== */
   .page-hero {
-    padding: 200px 0 100px;
+    padding: 190px 0 80px;
     background:
       radial-gradient(ellipse 60% 50% at 20% 20%, rgba(47,92,255,0.04), transparent 60%),
       var(--bg);
@@ -96,189 +96,174 @@
     max-width: 600px;
   }
 
-  /* ===== SERVICES LIST & HOVER EXPANSION ===== */
+  /* ===== 1 BIG MAIN SERVICE + 3 SIDE-BY-SIDE UNDERNEATH ===== */
   .service-list-sec {
     padding-bottom: 140px;
   }
-  .service-row {
-    position: relative;
-    padding: 44px 32px;
-    border-bottom: 1px solid var(--line);
-    transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    cursor: pointer;
-    border-radius: 16px;
-    margin-bottom: 12px;
-  }
-  .service-row:hover, .service-row.active {
-    background: rgba(47, 92, 255, 0.04);
-  }
-  .service-main {
-    display: grid;
-    grid-template-columns: 60px 1fr 60px 2.2fr 44px;
-    align-items: center;
+  .services-featured-layout {
+    display: flex;
+    flex-direction: column;
     gap: 28px;
   }
-  .service-row .idx {
+
+  /* 1. Big Main Flagship Card: Photo & Video Production */
+  .main-service-card {
+    background: linear-gradient(135deg, rgba(47, 92, 255, 0.06) 0%, var(--bg-alt) 50%, var(--bg) 100%);
+    border: 1px solid rgba(47, 92, 255, 0.28);
+    border-radius: 24px;
+    padding: 56px 52px;
+    display: grid;
+    grid-template-columns: 1.05fr 1.25fr;
+    gap: 56px;
+    align-items: center;
+    box-shadow: 0 20px 60px rgba(47, 92, 255, 0.06);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  }
+  .main-service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 26px 70px rgba(47, 92, 255, 0.10);
+  }
+  .main-service-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-family: 'JetBrains Mono', monospace;
-    color: var(--blue);
-    font-size: 16px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #fff;
+    background: var(--blue);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
     font-weight: 500;
   }
-  .service-row h4 {
-    font-size: clamp(24px, 3.2vw, 34px);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    transition: color 0.3s ease, transform 0.3s ease;
+  .main-service-left h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
   }
-  .service-row:hover h4, .service-row.active h4 {
-    color: var(--blue);
-  }
-  .service-row .dash {
-    height: 1px;
-    background: var(--line-strong);
-  }
-  .service-row .service-brief {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.55;
-    max-width: 520px;
-    justify-self: end;
-    text-align: right;
-  }
-  .service-row .expand-icon {
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 17px;
-    color: var(--fg);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    justify-self: end;
-  }
-  .service-row:hover .expand-icon, .service-row.active .expand-icon {
-    transform: rotate(45deg);
-    background: var(--blue);
-    color: #ffffff;
-    border-color: var(--blue);
-  }
-
-  /* Expandable Detail Panel */
-  .service-expand {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: max-height 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease, margin-top 0.45s ease, padding-top 0.45s ease;
-    padding-top: 0;
-  }
-  .service-row:hover .service-expand, .service-row.active .service-expand {
-    max-height: 700px;
-    opacity: 1;
-    margin-top: 36px;
-    padding-top: 32px;
-    border-top: 1px dashed rgba(47, 92, 255, 0.25);
-  }
-
-  .service-detail-grid {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 50px;
-    padding-left: 88px;
-  }
-  .service-overview p {
-    font-size: 15px;
+  .main-service-left p {
+    font-size: 16px;
     color: var(--muted);
     line-height: 1.7;
+    margin-bottom: 28px;
   }
-  .service-overview h5 {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--blue);
-    margin-bottom: 12px;
-  }
-  .service-capabilities-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin-bottom: 18px;
-  }
-  .service-capabilities-grid {
+  .main-service-capabilities {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 22px 32px;
+    gap: 18px;
   }
-  .capability-item {
+  .main-cap-box {
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 22px 20px;
+    transition: border-color 0.25s ease;
+  }
+  .main-cap-box:hover {
+    border-color: var(--blue);
+  }
+  .main-cap-box strong {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 6px;
+  }
+  .main-cap-box strong::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+  }
+  .main-cap-box span {
+    display: block;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* 2. 3 Services Underneath & Next to Each Other */
+  .sub-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .sub-service-card {
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    padding: 36px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease;
+  }
+  .sub-service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+    background: var(--bg-alt);
+  }
+  .sub-service-idx {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .sub-service-card h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .sub-service-card .sub-desc {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sub-cap-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
     gap: 12px;
   }
-  .capability-item::before {
+  .sub-cap-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--fg);
+    line-height: 1.45;
+  }
+  .sub-cap-list li::before {
     content: "→";
     font-family: 'JetBrains Mono', monospace;
     color: var(--blue);
-    font-size: 15px;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .capability-item strong {
-    font-weight: 600;
-    display: block;
-    font-size: 15px;
-    color: var(--fg);
-    letter-spacing: -0.01em;
-  }
-  .capability-item span {
     font-size: 13px;
-    color: var(--muted);
-    display: block;
-    line-height: 1.5;
-    margin-top: 3px;
+    flex-shrink: 0;
   }
-
-  /* ===== PRICING ===== */
-  #pricing {
-    background: var(--bg-alt);
-    padding: 140px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+  .sub-cap-list li strong {
+    font-weight: 500;
   }
-  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;gap:40px;flex-wrap:wrap;}
-  .section-head h2{font-size:clamp(28px,4vw,46px);max-width:640px;}
-  .section-head p{color:var(--muted);max-width:340px;font-size:14px;}
-  
-  .toggle-wrap{display:flex;justify-content:center;margin-bottom:60px;}
-  .toggle{
-    display:flex;border:1px solid var(--line-strong);border-radius:100px;padding:4px;
-    font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.05em;
-  }
-  .toggle button{
-    background:none;border:none;color:var(--muted);padding:10px 22px;border-radius:100px;cursor:pointer;
-    font-family:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;
-    transition:all .3s ease;
-  }
-  .toggle button.active{background:var(--blue);color:#fff;}
-  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line); max-width: 1000px; margin: 0 auto;}
-  .price-card{background:var(--bg);padding:48px;}
-  .price-card.featured{background:var(--card);}
-  .price-card .amount{font-family:'Space Grotesk';font-size:56px;font-weight:600;margin:24px 0 4px;}
-  .price-card .amount sup{font-family:'JetBrains Mono';font-size:14px;color:var(--muted);font-weight:400;}
-  .price-card h4{font-size:18px;margin-bottom:10px;}
-  .price-card .desc{color:var(--muted);font-size:14px;margin-bottom:32px;}
-  .price-card ul{list-style:none;margin:32px 0;display:flex;flex-direction:column;gap:16px;}
-  .price-card li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--fg);}
-  .price-card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:6px;flex:0 0 auto;}
 
   /* ===== CTA BAND ===== */
   .cta-band {
     padding: 120px 0;
     text-align: center;
+    background: var(--bg-alt);
+    border-top: 1px solid var(--line);
   }
   .cta-band h2 {
     font-size: clamp(32px, 5vw, 56px);
@@ -295,18 +280,26 @@
   .footer-bottom{display:flex;justify-content:space-between;padding-top:16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;flex-wrap:wrap;gap:14px;}
 
   /* ===== RESPONSIVE ===== */
+  @media(max-width:1024px){
+    .main-service-card {grid-template-columns: 1fr; gap: 36px; padding: 40px 32px;}
+    .sub-services-grid {grid-template-columns: repeat(3, 1fr); gap: 18px;}
+    .sub-service-card {padding: 28px 22px;}
+  }
   @media(max-width:768px){
-    header{padding:20px;}
-    nav ul{gap:18px;}
-    nav a{font-size:10px;}
-    .page-hero {padding: 140px 0 60px;}
+    header{padding:14px 20px;}
+    .page-hero {padding: 110px 0 40px;}
+    .page-hero h1 {font-size: clamp(30px, 8vw, 42px); margin-bottom: 16px;}
+    .page-hero p {font-size: 15px; line-height: 1.6;}
     .wrap{padding:0 20px;}
-    .service-main {grid-template-columns: 36px 1fr 32px;}
-    .service-main .dash, .service-main .service-brief {display: none;}
-    .service-detail-grid {grid-template-columns: 1fr; padding-left: 0; gap: 24px;}
-    .service-capabilities-grid {grid-template-columns: 1fr;}
-    .price-grid{grid-template-columns:1fr;}
-    .footer-cols{gap:30px;flex-wrap:wrap;}
+    .service-list-sec {padding-bottom: 72px;}
+    .main-service-card {padding: 30px 22px; gap: 28px; border-radius: 18px;}
+    .main-service-capabilities {grid-template-columns: 1fr; gap: 12px;}
+    .sub-services-grid {grid-template-columns: 1fr; gap: 18px;}
+    .sub-service-card {padding: 28px 22px; border-radius: 16px;}
+    .cta-band {padding: 72px 0;}
+    .cta-band h2 {font-size: clamp(26px, 7vw, 38px); margin-bottom: 24px;}
+    .cta-band .btn {width: 100%; max-width: 300px; justify-content: center;}
+    .footer-cols{gap:24px;flex-wrap:wrap;}
     .footer-top{flex-direction:column;}
   }
 </style>
@@ -321,212 +314,96 @@
   <div class="wrap">
     <div class="eyebrow" style="margin-bottom:24px;">Our Services</div>
     <h1>Strategic thinking meets purposeful creativity.</h1>
-    <p>We work as an extension of your team, combining proximity, thoughtful expertise, and premium execution to drive meaningful growth.</p>
+    <p>We work as an extension of your team, combining high-end audiovisual production with strategic positioning and digital growth.</p>
   </div>
 </section>
 
-<!-- DETAILED SERVICES -->
+<!-- DETAILED SERVICES: 1 BIG MAIN + 3 UNDER & NEXT TO EACH OTHER -->
 <section class="service-list-sec">
   <div class="wrap">
-    <div style="border-top: 1px solid var(--line);">
+    <div class="services-featured-layout">
       
-      <!-- SERVICE 01: MARKETING STRATEGY -->
-      <div class="service-row">
-        <div class="service-main">
-          <span class="idx">01</span>
-          <h4>Marketing Strategy</h4>
-          <span class="dash"></span>
-          <p class="service-brief">Brand positioning, content strategy, and market mapping to build a strong strategic foundation.</p>
-          <div class="expand-icon">+</div>
+      <!-- 01: BIG MAIN FEATURED SERVICE — PHOTO & VIDEO PRODUCTION -->
+      <div class="main-service-card">
+        <div class="main-service-left">
+          <span class="main-service-badge">01 · Core Flagship Service</span>
+          <h2>Photo &amp; Video Production</h2>
+          <p>High-end visual production from concept to final cut. Combining cinema camera equipment, commercial lighting direction, and expert post-production to capture events, retail spaces, and brand stories that stand out.</p>
+          <a href="work.html" class="btn solid">View Production Work ↗</a>
         </div>
-        <div class="service-expand">
-          <div class="service-detail-grid">
-            <div class="service-overview">
-              <h5>Strategic Approach</h5>
-              <p>Before any creative execution begins, we map out the positioning and customer journey. We turn business goals into actionable roadmaps that ensure every content asset drives measurable ROI.</p>
-            </div>
-            <div>
-              <div class="service-capabilities-title">In-Depth Scope &amp; Deliverables</div>
-              <div class="service-capabilities-grid">
-                <div class="capability-item">
-                  <div>
-                    <strong>Market Mapping &amp; Positioning</strong>
-                    <span>Competitor analysis, white-space identification &amp; core messaging value.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Content &amp; Brand Storytelling</strong>
-                    <span>Tone-of-voice frameworks, core taglines &amp; content arcs across platforms.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Acquisition Funnel Planning</strong>
-                    <span>Customer journey mapping, lead generation blueprints &amp; launch roadmaps.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Performance &amp; Growth Benchmarks</strong>
-                    <span>KPI architecture, audience profiling &amp; conversion measurement models.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="main-service-capabilities">
+          <div class="main-cap-box">
+            <strong>Cinematography &amp; Event Recaps</strong>
+            <span>4K commercial direction, event coverage, brand documentaries &amp; executive interviews.</span>
+          </div>
+          <div class="main-cap-box">
+            <strong>Commercial &amp; Brand Photography</strong>
+            <span>Retail coverage, architectural &amp; store shoots, events, and lifestyle photography.</span>
+          </div>
+          <div class="main-cap-box">
+            <strong>Post-Production &amp; Editing</strong>
+            <span>Dynamic narrative pacing, color grading, sound design &amp; social-ready cutdowns.</span>
+          </div>
+          <div class="main-cap-box">
+            <strong>Studio &amp; Podcast Production</strong>
+            <span>Multi-cam studio recording, lighting setup, audio engineering &amp; clip packages.</span>
           </div>
         </div>
       </div>
 
-      <!-- SERVICE 02: BRANDING & DESIGN -->
-      <div class="service-row">
-        <div class="service-main">
-          <span class="idx">02</span>
-          <h4>Branding &amp; Design</h4>
-          <span class="dash"></span>
-          <p class="service-brief">Identity systems, naming, visual guidelines, and design executions that give positioning a face.</p>
-          <div class="expand-icon">+</div>
-        </div>
-        <div class="service-expand">
-          <div class="service-detail-grid">
-            <div class="service-overview">
-              <h5>Design Philosophy</h5>
-              <p>We craft timeless, intentional visual identities. From logo suites to digital UI systems, every detail is engineered to make your brand instantly recognizable and memorable.</p>
-            </div>
-            <div>
-              <div class="service-capabilities-title">In-Depth Scope &amp; Deliverables</div>
-              <div class="service-capabilities-grid">
-                <div class="capability-item">
-                  <div>
-                    <strong>Visual Identity Systems</strong>
-                    <span>Logo marks, typography pairings, color systems &amp; brand guidelines books.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Brand Assets &amp; Packaging</strong>
-                    <span>Print collateral, product packaging, pitch decks &amp; retail signage.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Web &amp; UI/UX Design</strong>
-                    <span>Modern, responsive website design, interactive components &amp; visual design.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Motion &amp; Kinetic Graphic Assets</strong>
-                    <span>Animated logo reveals, video overlay assets &amp; kinetic typographic systems.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- 02, 03, 04: THE 3 SUPPORTING SERVICES UNDERNEATH & NEXT TO EACH OTHER -->
+      <div class="sub-services-grid">
 
-      <!-- SERVICE 03: PHOTO & VIDEO PRODUCTION -->
-      <div class="service-row">
-        <div class="service-main">
-          <span class="idx">03</span>
-          <h4>Photo &amp; Video Production</h4>
-          <span class="dash"></span>
-          <p class="service-brief">Cinematography, studio production, video editing, and motion graphics to tell your story.</p>
-          <div class="expand-icon">+</div>
-        </div>
-        <div class="service-expand">
-          <div class="service-detail-grid">
-            <div class="service-overview">
-              <h5>Production Craft</h5>
-              <p>High-end visual production from concept to final cut. Combining state-of-the-art camera equipment, cinematic lighting, and expert post-production to create compelling brand films.</p>
-            </div>
-            <div>
-              <div class="service-capabilities-title">In-Depth Scope &amp; Deliverables</div>
-              <div class="service-capabilities-grid">
-                <div class="capability-item">
-                  <div>
-                    <strong>Cinematography &amp; Commercial Films</strong>
-                    <span>4K/8K commercial direction, brand documentaries &amp; executive interviews.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Studio &amp; Location Photography</strong>
-                    <span>Editorial photography, lifestyle shoots, retail coverage &amp; product photos.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Post-Production &amp; Editing</strong>
-                    <span>Cinema color grading, sound design, original scoring &amp; multi-ratio cuts.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Podcast &amp; Studio Production</strong>
-                    <span>Multi-cam studio recording, audio engineering &amp; social media clip cutdowns.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <!-- 02: MARKETING STRATEGY -->
+        <div class="sub-service-card">
+          <div>
+            <span class="sub-service-idx">02 / Strategy</span>
+            <h3>Marketing Strategy</h3>
+            <p class="sub-desc">Brand positioning, content strategy, and market mapping to build a solid foundation before a single frame is shot.</p>
           </div>
+          <ul class="sub-cap-list">
+            <li><strong>Market Mapping &amp; Positioning</strong></li>
+            <li><strong>Content &amp; Brand Storytelling</strong></li>
+            <li><strong>Acquisition Funnel Planning</strong></li>
+            <li><strong>Performance &amp; KPI Benchmarks</strong></li>
+          </ul>
         </div>
-      </div>
 
-      <!-- SERVICE 04: DIGITAL MARKETING (GROWTH) -->
-      <div class="service-row">
-        <div class="service-main">
-          <span class="idx">04</span>
-          <h4>Digital Marketing</h4>
-          <span class="dash"></span>
-          <p class="service-brief">Social media management, Meta Ads, and email marketing to reach and convert your audience.</p>
-          <div class="expand-icon">+</div>
-        </div>
-        <div class="service-expand">
-          <div class="service-detail-grid">
-            <div class="service-overview">
-              <h5>Growth Execution</h5>
-              <p>Engineered digital campaigns designed to amplify reach and generate revenue. We manage paid and organic media with data-informed creative strategy.</p>
-            </div>
-            <div>
-              <div class="service-capabilities-title">In-Depth Scope &amp; Deliverables</div>
-              <div class="service-capabilities-grid">
-                <div class="capability-item">
-                  <div>
-                    <strong>Social Media Management</strong>
-                    <span>Content curation, grid aesthetics, community management &amp; channel growth.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Meta &amp; Paid Media Campaigns</strong>
-                    <span>High-converting video ad creatives, copy testing &amp; targeted audience ads.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Email Marketing Automations</strong>
-                    <span>Welcome sequences, custom newsletter flows &amp; customer retention campaigns.</span>
-                  </div>
-                </div>
-                <div class="capability-item">
-                  <div>
-                    <strong>Analytics &amp; Optimization</strong>
-                    <span>Monthly ROI performance reporting, conversion rate optimization &amp; ad scaling.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <!-- 03: BRANDING & DESIGN -->
+        <div class="sub-service-card">
+          <div>
+            <span class="sub-service-idx">03 / Creativity</span>
+            <h3>Branding &amp; Design</h3>
+            <p class="sub-desc">Identity systems, naming, visual guidelines, and digital design executions that give your positioning a recognizable face.</p>
           </div>
+          <ul class="sub-cap-list">
+            <li><strong>Visual Identity &amp; Logo Systems</strong></li>
+            <li><strong>Brand Guidelines &amp; Collateral</strong></li>
+            <li><strong>Web &amp; UI/UX Design</strong></li>
+            <li><strong>Motion &amp; Graphic Assets</strong></li>
+          </ul>
         </div>
+
+        <!-- 04: DIGITAL MARKETING -->
+        <div class="sub-service-card">
+          <div>
+            <span class="sub-service-idx">04 / Growth</span>
+            <h3>Digital Marketing</h3>
+            <p class="sub-desc">Social media management, Meta Ads, and email campaigns engineered to distribute your content and drive measurable growth.</p>
+          </div>
+          <ul class="sub-cap-list">
+            <li><strong>Social Media Management</strong></li>
+            <li><strong>Meta &amp; Paid Media Campaigns</strong></li>
+            <li><strong>Email Marketing Automations</strong></li>
+            <li><strong>Analytics &amp; ROI Optimization</strong></li>
+          </ul>
+        </div>
+
       </div>
 
     </div>
   </div>
 </section>
-
-
 
 <!-- CTA -->
 <div class="cta-band">
@@ -538,20 +415,6 @@
 
 <!-- FOOTER PLACEHOLDER -->
 <div id="footer-placeholder"></div>
-
-<script>
-  // Interactive toggle for service rows (click/tap support)
-  document.addEventListener('DOMContentLoaded', () => {
-    const rows = document.querySelectorAll('.service-row');
-    rows.forEach(row => {
-      row.addEventListener('click', (e) => {
-        const isActive = row.classList.contains('active');
-        rows.forEach(r => r.classList.remove('active'));
-        if (!isActive) row.classList.add('active');
-      });
-    });
-  });
-</script>
 
 <script src="navbar.js"></script>
 <script src="footer.js"></script>

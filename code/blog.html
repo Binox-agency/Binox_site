@@ -136,16 +136,22 @@
 
   /* ===== RESPONSIVE ===== */
   @media(max-width:1024px){
-    .journal-grid{grid-template-columns:repeat(2,1fr);}
+    .journal-grid{grid-template-columns:repeat(2,1fr);gap:32px 24px;}
   }
   @media(max-width:768px){
-    header{padding:20px;}
-    nav ul{gap:18px;}
-    nav a{font-size:10px;}
-    .page-hero {padding: 140px 0 60px;}
+    header{padding:14px 20px;}
+    .page-hero {padding: 110px 0 44px;}
+    .page-hero h1 {font-size: clamp(30px, 8vw, 42px); margin-bottom: 16px;}
+    .page-hero p {font-size: 15px; line-height: 1.6;}
     .wrap{padding:0 20px;}
-    .journal-grid{grid-template-columns:1fr; gap: 48px;}
-    .footer-cols{gap:30px;flex-wrap:wrap;}
+    .journal-section {padding-bottom: 72px;}
+    .journal-grid{grid-template-columns:1fr; gap: 36px;}
+    .journal-thumb {margin-bottom: 14px; border-radius: 10px;}
+    .journal-card h4 {font-size: 20px; margin-bottom: 8px;}
+    .cta-band {padding: 72px 0;}
+    .cta-band h2 {font-size: clamp(26px, 7vw, 38px); margin-bottom: 24px;}
+    .cta-band .btn {width: 100%; max-width: 300px; justify-content: center;}
+    .footer-cols{gap:24px;flex-wrap:wrap;}
     .footer-top{flex-direction:column;}
   }
 </style>
