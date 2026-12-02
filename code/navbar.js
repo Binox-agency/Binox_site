@@ -26,23 +26,93 @@ const navbarHTML = `
   <a href="${navHref("home")}" class="logo-mark" style="display: flex; align-items: center;">
     <img src="assets/logo.png" alt="Binox Logo" class="nav-logo-img" style="height: 52px; width: auto;">
   </a>
-  <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-    <span class="bar"></span>
-    <span class="bar"></span>
-  </button>
-  <nav id="site-nav">
-    <ul>
-      <li><a href="${navHref("home", "#top")}">Home</a></li>
-      <li><a href="${navHref("work")}">Work</a></li>
-      <li><a href="${navHref("services")}">Services</a></li>
-      <li><a href="${navHref("about")}">About</a></li>
-      <li><a href="${navHref("home", "#contact")}">Contact</a></li>
-    </ul>
-  </nav>
+  <div class="header-right">
+    <nav id="site-nav">
+      <ul>
+        <li><a href="${navHref("home", "#top")}">Home</a></li>
+        <li><a href="${navHref("work")}">Work</a></li>
+        <li><a href="${navHref("services")}">Services</a></li>
+        <li><a href="${navHref("about")}">About</a></li>
+        <li><a href="${navHref("home", "#contact")}">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language switcher" data-lang="en">
+      <span class="lang-slider" aria-hidden="true"></span>
+      <button type="button" class="lang-opt active" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-opt" data-set-lang="pt" aria-pressed="false">PT</button>
+    </div>
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
 </header>
 `;
 
 const navbarResponsiveCSS = `
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .lang-toggle {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 3px;
+    border-radius: 100px;
+    border: 1px solid rgba(10, 10, 11, 0.16);
+    background: rgba(247, 247, 249, 0.92);
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    z-index: 102;
+  }
+  .lang-toggle .lang-slider {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    border-radius: 100px;
+    background: #2F5CFF;
+    box-shadow: 0 4px 12px rgba(47, 92, 255, 0.28);
+    transform: translateX(0);
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .lang-toggle[data-lang="pt"] .lang-slider {
+    transform: translateX(100%);
+  }
+  .lang-toggle .lang-opt {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #6B6C70;
+    padding: 6px 12px;
+    min-width: 40px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: color 0.25s ease;
+    line-height: 1;
+    text-align: center;
+  }
+  .lang-toggle .lang-opt:hover {
+    color: #0A0A0B;
+  }
+  .lang-toggle .lang-opt.active,
+  .lang-toggle .lang-opt.active:hover {
+    color: #FFFFFF;
+  }
   .mobile-nav-toggle {
     display: none;
     width: 42px;
@@ -87,6 +157,14 @@ const navbarResponsiveCSS = `
     }
     header {
       padding: 14px 20px !important;
+    }
+    .header-right {
+      gap: 10px;
+    }
+    .lang-toggle .lang-opt {
+      padding: 6px 10px;
+      min-width: 34px;
+      font-size: 10.5px;
     }
     .nav-logo-img {
       height: 40px !important;
@@ -197,6 +275,68 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     }
+
+    // Wire up EN / PT sliding pill (supports click + horizontal swipe/drag)
+    const langToggle = document.getElementById("lang-toggle");
+    if (langToggle) {
+      const applyChoice = (lang) => {
+        const target = lang === "pt" ? "pt" : "en";
+        langToggle.setAttribute("data-lang", target);
+        langToggle.querySelectorAll(".lang-opt").forEach((b) => {
+          const isActive = b.getAttribute("data-set-lang") === target;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+        if (window.BinoxI18n) {
+          window.BinoxI18n.setLang(target);
+        } else {
+          try { localStorage.setItem("binox_lang", target); } catch (e) {}
+        }
+      };
+
+      // Sync initial visual state immediately from saved preference
+      try {
+        const saved = localStorage.getItem("binox_lang");
+        if (saved === "pt") {
+          langToggle.setAttribute("data-lang", "pt");
+          langToggle.querySelectorAll(".lang-opt").forEach((b) => {
+            const isActive = b.getAttribute("data-set-lang") === "pt";
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-pressed", isActive ? "true" : "false");
+          });
+        }
+      } catch (e) {}
+
+      let dragStartX = null;
+      let didDrag = false;
+
+      langToggle.addEventListener("pointerdown", (e) => {
+        dragStartX = e.clientX;
+        didDrag = false;
+      });
+      langToggle.addEventListener("pointermove", (e) => {
+        if (dragStartX === null) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 14) {
+          didDrag = true;
+          applyChoice(dx > 0 ? "pt" : "en");
+          dragStartX = null;
+        }
+      });
+      langToggle.addEventListener("pointerup", () => { dragStartX = null; });
+      langToggle.addEventListener("pointercancel", () => { dragStartX = null; });
+
+      langToggle.querySelectorAll(".lang-opt").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (didDrag) {
+            didDrag = false;
+            return;
+          }
+          applyChoice(btn.getAttribute("data-set-lang"));
+        });
+      });
+    }
   }
 
   // Rewrite any internal .html links on the page to clean URLs (/home, /work, etc.) when hosted on web/Netlify
@@ -223,5 +363,13 @@ document.addEventListener("DOMContentLoaded", () => {
     script.id = "binox-micro-interactions-js";
     script.src = "micro-interactions.js";
     document.body.appendChild(script);
+  }
+
+  // Ensure i18n script is loaded on every page
+  if (!window.BinoxI18n && !document.getElementById("binox-i18n-js")) {
+    const i18nScript = document.createElement("script");
+    i18nScript.id = "binox-i18n-js";
+    i18nScript.src = "i18n.js";
+    document.body.appendChild(i18nScript);
   }
 });

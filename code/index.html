@@ -4,7 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Binox — Two perspectives. One vision.</title>
-<link rel="icon" type="image/png" href="assets/logo_BlackWhite.png">
+<meta name="description" content="Binox is a creative and strategic agency in Porto specializing in photo &amp; video production, marketing strategy, branding, and digital growth.">
+<link rel="canonical" href="https://binoxagency.com/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Binox Agency">
+<meta property="og:title" content="Binox — Two perspectives. One vision.">
+<meta property="og:description" content="Creative and strategic agency in Porto. Photo &amp; video production, marketing strategy, branding, and digital growth.">
+<meta property="og:url" content="https://binoxagency.com/">
+<meta property="og:image" content="https://binoxagency.com/favicon-512x512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Binox Agency",
+  "url": "https://binoxagency.com/",
+  "logo": "https://binoxagency.com/favicon-512x512.png",
+  "email": "geral@binoxagency.com",
+  "sameAs": [
+    "https://www.instagram.com/binox.agency/"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1394,8 +1421,9 @@
     if (contactForm && submitBtn && successCard) {
       contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const isPt = window.BinoxI18n && window.BinoxI18n.getLang() === 'pt';
         const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Sending...';
+        submitBtn.textContent = isPt ? 'A enviar...' : 'Sending...';
         submitBtn.disabled = true;
         if (errorMsg) {
           errorMsg.classList.remove('visible');
@@ -1420,7 +1448,9 @@
           successCard.classList.add('visible');
         } catch (err) {
           if (errorMsg) {
-            errorMsg.innerHTML = 'We couldn\'t send your message automatically right now. Please try again or email us directly at <a href="mailto:geral@binoxagency.com">geral@binoxagency.com</a>.';
+            errorMsg.innerHTML = isPt
+              ? 'Não foi possível enviar a sua mensagem automaticamente neste momento. Tente novamente ou envie-nos um email diretamente para <a href="mailto:geral@binoxagency.com">geral@binoxagency.com</a>.'
+              : 'We couldn\'t send your message automatically right now. Please try again or email us directly at <a href="mailto:geral@binoxagency.com">geral@binoxagency.com</a>.';
             errorMsg.classList.add('visible');
           }
         } finally {
@@ -1441,5 +1471,6 @@
 
 <script src="navbar.js"></script>
 <script src="footer.js"></script>
+<script src="i18n.js" id="binox-i18n-js"></script>
 </body>
 </html>

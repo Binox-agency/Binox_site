@@ -1,6 +1,9 @@
 [build]
   publish = "code"
 
+[functions]
+  directory = "netlify/functions"
+
 [[redirects]]
   from = "/index.html"
   to = "/home"
