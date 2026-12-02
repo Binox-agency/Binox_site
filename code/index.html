@@ -1195,12 +1195,8 @@
         <div class="reveal">
           <div class="eyebrow" style="margin-bottom:20px;">Get in touch</div>
           <h2>Have a project in mind?</h2>
-          <form id="contact-form" name="binox-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-            <input type="hidden" name="form-name" value="binox-contact">
-            <input type="hidden" name="_subject" value="New Project Inquiry — Binox Website">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact">
             <input type="text" name="bot-field" style="display:none" tabindex="-1" autocomplete="off">
             <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" placeholder="Jane Doe" required></div>
             <div class="field"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" placeholder="jane@company.com" required></div>
@@ -1388,7 +1384,7 @@
       }
     });
 
-    // Contact Form Submission (Sends to geral@binoxagency.com via FormSubmit AJAX + Netlify Forms backup)
+    // Contact Form Submission (Netlify Forms)
     const contactForm = document.getElementById('contact-form');
     const submitBtn = document.getElementById('contact-submit-btn');
     const successCard = document.getElementById('contact-success-card');
@@ -1407,62 +1403,29 @@
         }
 
         const formData = new FormData(contactForm);
-        const payload = {
-          name: formData.get('name'),
-          email: formData.get('email'),
-          message: formData.get('message'),
-          _subject: formData.get('_subject') || 'New Project Inquiry — Binox Website',
-          _captcha: 'false',
-          _template: 'table',
-          _honey: formData.get('_honey') || ''
-        };
 
-        let delivered = false;
-
-        // 1. Send directly to geral@binoxagency.com via FormSubmit AJAX
         try {
-          const response = await fetch('https://formsubmit.co/ajax/geral@binoxagency.com', {
+          const response = await fetch('/', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(payload)
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString()
           });
-          const result = await response.json().catch(() => ({}));
-          if (response.ok && result.success !== 'false' && result.success !== false) {
-            delivered = true;
+
+          if (!response.ok) {
+            throw new Error('Submission failed');
           }
-        } catch (err) {
-          // Will check Netlify Forms backup below
-        }
 
-        // 2. Also submit to Netlify Forms when hosted on Netlify (records lead + triggers Netlify email notifications)
-        if (window.location.protocol !== 'file:') {
-          try {
-            const netlifyRes = await fetch('/', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: new URLSearchParams(formData).toString()
-            });
-            if (netlifyRes.ok) {
-              delivered = true;
-            }
-          } catch (err) {
-            // Network error
-          }
-        }
-
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-
-        if (delivered) {
           contactForm.reset();
           contactForm.style.display = 'none';
           successCard.classList.add('visible');
-        } else if (errorMsg) {
-          errorMsg.innerHTML = 'We couldn\'t send your message automatically right now. Please try again or email us directly at <a href="mailto:geral@binoxagency.com">geral@binoxagency.com</a>.';
-          errorMsg.classList.add('visible');
+        } catch (err) {
+          if (errorMsg) {
+            errorMsg.innerHTML = 'We couldn\'t send your message automatically right now. Please try again or email us directly at <a href="mailto:geral@binoxagency.com">geral@binoxagency.com</a>.';
+            errorMsg.classList.add('visible');
+          }
+        } finally {
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
         }
       });
 
