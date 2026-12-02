@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="page-title">Article — Binox Studio</title>
+<title id="page-title">Article — Binox Agency</title>
 <link rel="icon" type="image/png" href="assets/logo_BlackWhite.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -231,6 +231,9 @@
     align-items: flex-end;
   }
   .post-nav-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     color: var(--muted);
@@ -307,7 +310,7 @@
 <section class="article-hero">
   <div class="wrap">
     <div class="article-wrap">
-      <a href="blog.html" class="btn back-link">← Back to Journal</a>
+      <a href="blog.html" class="btn back-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Journal</a>
       
       <div class="article-meta-top">
         <div id="article-cat" class="eyebrow">Craft</div>
@@ -328,7 +331,7 @@
       <div class="featured-image-wrapper" id="featured-image-container">
         <!-- Rendered via JS -->
       </div>
-      <div class="image-caption" id="image-caption">Binox Studio review session — Porto, Portugal</div>
+      <div class="image-caption" id="image-caption">Binox Agency review session — Porto, Portugal</div>
     </div>
   </div>
 </section>
@@ -374,18 +377,18 @@ const articlesData = {
     readTime: "4 min read",
     summary: "A look into our internal review process and why separating strategy from visual execution initially creates a stronger final piece.",
     image: "assets/Binox_hero.png",
-    imageCaption: "Binox Studio internal strategy session",
+    imageCaption: "Binox Agency internal strategy session",
     content: `
       <p>When working on creative projects—whether it is a brand identity system, a promotional film, or a digital experience—it is easy to become so close to the execution that you miss the bigger picture. After spending days perfecting fine details, your eyes adjust to every line and shadow, making objective evaluation nearly impossible.</p>
       
-      <p>At Binox, we built our workflow around a simple rule: <strong>no work leaves the studio without being thoroughly challenged by both of us from separate perspectives.</strong></p>
+      <p>At Binox, we built our workflow around a simple rule: <strong>no work leaves the agency without being thoroughly challenged by both of us from separate perspectives.</strong></p>
 
       <h2>The Two-Perspective Advantage</h2>
       <p>Because Binox was founded by two partners with complementary skillsets, we divide every brief into two distinct lenses before bringing them back together:</p>
 
       <ul>
         <li><strong>Strategic Lens:</strong> Does this concept communicate the intended core message? Does it align with the brand’s long-term positioning and target audience?</li>
-        <li><strong>Craft Lens:</strong> Is the execution flawless? Are the typography, contrast, pacing, and visual polish up to studio standards?</li>
+        <li><strong>Craft Lens:</strong> Is the execution flawless? Are the typography, contrast, pacing, and visual polish up to our agency standards?</li>
       </ul>
 
       <blockquote>"When strategy and visual craft are reviewed independently before convergence, the result is never just pretty—it is purposeful."</blockquote>
@@ -435,9 +438,9 @@ const articlesData = {
     readTime: "6 min read",
     summary: "From the initial discovery call to final delivery. A transparent breakdown of how two brothers pass a project back and forth.",
     image: "assets/tyler_foto.jpeg",
-    imageCaption: "Studio collaboration and technical planning",
+    imageCaption: "Agency collaboration and technical planning",
     content: `
-      <p>Clients often ask us: <em>"How does a boutique studio of two people manage complete end-to-end branding, video production, and web development seamlessly?"</em></p>
+      <p>Clients often ask us: <em>"How does a boutique creative agency of two people manage complete end-to-end branding, video production, and web development seamlessly?"</em></p>
 
       <p>The secret lies in our modular hand-off process. Rather than working in isolated silos, we pass the project back and forth at structured phases.</p>
 
@@ -511,7 +514,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const article = articlesData[articleId] || articlesData[1];
 
   // Update Page Title
-  document.getElementById("page-title").textContent = `${article.title} — Binox Studio`;
+  document.getElementById("page-title").textContent = `${article.title} — Binox Agency`;
 
   // Render Header Details
   document.getElementById("article-cat").textContent = article.category;
@@ -534,7 +537,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
   }
-  captionElement.textContent = article.imageCaption || `${article.title} — Binox Studio`;
+  captionElement.textContent = article.imageCaption || `${article.title} — Binox Agency`;
 
   // Render Article Body
   document.getElementById("article-content").innerHTML = article.content;
@@ -549,11 +552,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("post-nav").innerHTML = `
     <a href="article.html?id=${prevArticle.id}" class="post-nav-item">
-      <span class="post-nav-label">← Previous Article</span>
+      <span class="post-nav-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Previous Article</span>
       <span class="post-nav-title">${prevArticle.title}</span>
     </a>
     <a href="article.html?id=${nextArticle.id}" class="post-nav-item next">
-      <span class="post-nav-label">Next Article →</span>
+      <span class="post-nav-label">Next Article <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
       <span class="post-nav-title">${nextArticle.title}</span>
     </a>
   `;

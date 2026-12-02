@@ -248,11 +248,14 @@
     line-height: 1.45;
   }
   .sub-cap-list li::before {
-    content: "→";
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--blue);
-    font-size: 13px;
+    content: "";
+    width: 14px;
+    height: 14px;
+    margin-top: 3px;
     flex-shrink: 0;
+    background-color: var(--blue);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3Cpolyline points='12 5 19 12 12 19'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3Cpolyline points='12 5 19 12 12 19'/%3E%3C/svg%3E") no-repeat center / contain;
   }
   .sub-cap-list li strong {
     font-weight: 500;
@@ -329,7 +332,7 @@
           <span class="main-service-badge">01 · Core Flagship Service</span>
           <h2>Photo &amp; Video Production</h2>
           <p>High-end visual production from concept to final cut. Combining cinema camera equipment, commercial lighting direction, and expert post-production to capture events, retail spaces, and brand stories that stand out.</p>
-          <a href="work.html" class="btn solid">View Production Work ↗</a>
+          <a href="work.html" class="btn solid">View Production Work <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
         </div>
         <div class="main-service-capabilities">
           <div class="main-cap-box">

@@ -14,7 +14,7 @@ const footerHTML = `
         <a href="${footerHref("home")}" class="logo-mark footer-logo-link">
           <img src="assets/Mark_Black.png" alt="Binox Logo" class="footer-logo-img">
         </a>
-        <p class="footer-tagline">Creative &amp; strategic studio in Porto. Two perspectives, one vision.</p>
+        <p class="footer-tagline">Creative &amp; strategic agency in Porto. Two perspectives, one vision.</p>
       </div>
       <div class="footer-col">
         <h5>Sitemap</h5>
@@ -24,8 +24,8 @@ const footerHTML = `
         <a href="${footerHref("home", "#contact")}">Contact</a>
       </div>
       <div class="footer-col">
-        <h5>Studio</h5>
-        <a href="mailto:geral.binox@gmail.com">geral.binox@gmail.com</a>
+        <h5>Agency</h5>
+        <a href="mailto:geral@binoxagency.com">geral@binoxagency.com</a>
         <a href="${footerHref("home", "#contact")}">Porto, Portugal</a>
         <span class="footer-status"><span class="footer-dot"></span> Open for new projects</span>
       </div>
@@ -36,7 +36,7 @@ const footerHTML = `
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
           </a>
         </div>
-        <a href="${footerHref("home", "#contact")}" class="footer-cta-link">Start a project →</a>
+        <a href="${footerHref("home", "#contact")}" class="footer-cta-link">Start a project <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -74,15 +74,23 @@ const footerResponsiveCSS = `
     gap: 14px;
   }
   footer.site-footer .footer-logo-link {
-    display: inline-flex;
-    align-items: center;
-    height: 44px;
+    display: block;
+    position: relative;
+    width: 108px;
+    height: 36px;
     overflow: hidden;
+    flex-shrink: 0;
   }
   footer.site-footer .footer-logo-img {
-    height: 140px !important;
-    width: auto !important;
-    margin-left: -24px;
+    position: absolute;
+    top: 50%;
+    left: -38px;
+    width: 180px !important;
+    height: 180px !important;
+    max-width: none !important;
+    max-height: none !important;
+    transform: translateY(-48%);
+    object-fit: contain;
     display: block;
   }
   footer.site-footer .footer-tagline {
@@ -153,7 +161,9 @@ const footerResponsiveCSS = `
     transform: none !important;
   }
   footer.site-footer .footer-cta-link {
-    display: inline-block !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px !important;
     text-transform: uppercase;
@@ -205,11 +215,14 @@ const footerResponsiveCSS = `
       grid-column: 1 / -1;
     }
     footer.site-footer .footer-logo-link {
-      height: 36px;
+      width: 92px;
+      height: 30px;
     }
     footer.site-footer .footer-logo-img {
-      height: 112px !important;
-      margin-left: -19px;
+      left: -32px;
+      width: 150px !important;
+      height: 150px !important;
+      margin-left: 0;
     }
     footer.site-footer .footer-bottom {
       flex-direction: column !important;

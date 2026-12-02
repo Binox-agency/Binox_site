@@ -370,6 +370,11 @@
     background: var(--blue);
     color: #fff;
   }
+  .ig-post-link span:last-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
 
   /* Side-by-side layout: Instagram Post on Left, Photos on Right */
   .split-post-gallery {
@@ -911,11 +916,9 @@
     <p>Event coverage, commercial &amp; real estate photography, and post-production projects.</p>
     
     <div class="filter-bar" role="tablist" aria-label="Filter portfolio projects">
-      <button class="filter-btn active" data-filter="all">All Work (8)</button>
-      <button class="filter-btn" data-filter="events">Event Coverage &amp; Video (2)</button>
-      <button class="filter-btn" data-filter="guimaraes">Guimarães Shopping (4)</button>
-      <button class="filter-btn" data-filter="timeout">Time Out × Ohana Market (1)</button>
-      <button class="filter-btn" data-filter="realestate">Real Estate (1)</button>
+      <button class="filter-btn active" data-filter="all">All (8)</button>
+      <button class="filter-btn" data-filter="photo">Photo (6)</button>
+      <button class="filter-btn" data-filter="video">Video (2)</button>
     </div>
   </div>
 </section>
@@ -924,11 +927,11 @@
 <div class="work-grid" id="workGrid">
 
   <!-- 1. PRÉVOIR PORTUGAL -->
-  <article class="work-tile" data-category="events" data-project="prevoir">
+  <article class="work-tile" data-category="video" data-project="prevoir">
     <div class="bgfx" style="background-image:url('assets/portfolio/prevoir/cover.jpg');"></div>
     <div class="tile-top">
       <span class="scope-pill accent">Captação de Imagem · Recap Mockup</span>
-      <div class="arrow">↗</div>
+      <div class="arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
     </div>
     <div class="meta">
       <div class="cat">Event Coverage · Prévoir Portugal</div>
@@ -937,11 +940,11 @@
   </article>
 
   <!-- 2. LEGATUM GEST -->
-  <article class="work-tile" data-category="events" data-project="legatum">
+  <article class="work-tile" data-category="video" data-project="legatum">
     <div class="bgfx" style="background-image:url('assets/portfolio/legatum/cover.jpg');"></div>
     <div class="tile-top">
       <span class="scope-pill accent">Edição de Vídeo</span>
-      <div class="arrow">↗</div>
+      <div class="arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
     </div>
     <div class="meta">
       <div class="cat">Event Coverage · Legatum Gest</div>
@@ -950,11 +953,11 @@
   </article>
 
   <!-- 3. GUIMARÃES SHOPPING — EXTERIOR -->
-  <article class="work-tile" data-category="guimaraes" data-project="gui-exterior">
+  <article class="work-tile" data-category="photo" data-project="gui-exterior">
     <div class="bgfx" style="background-image:url('assets/portfolio/guimaraes-exterior/GUI_Shopping-01.jpg');"></div>
     <div class="tile-top">
       <span class="scope-pill">Fotografia Exterior</span>
-      <div class="arrow">↗</div>
+      <div class="arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
     </div>
     <div class="meta">
       <div class="cat">Guimarães Shopping</div>
@@ -963,11 +966,11 @@
   </article>
 
   <!-- 4. GUIMARÃES SHOPPING — PERFUMES & COMPANHIA -->
-  <article class="work-tile" data-category="guimaraes" data-project="gui-perfumes">
+  <article class="work-tile" data-category="photo" data-project="gui-perfumes">
     <div class="bgfx" style="background-image:url('assets/portfolio/guimaraes-perfumes/GUI_Shopping-07.jpg');"></div>
     <div class="tile-top">
       <span class="scope-pill">Fotografia de Loja</span>
-      <div class="arrow">↗</div>
+      <div class="arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
     </div>
     <div class="meta">
       <div class="cat">Guimarães Shopping</div>
@@ -976,11 +979,11 @@
   </article>
 
   <!-- 5. GUIMARÃES SHOPPING — NP4 GAMES -->
-  <article class="work-tile" data-category="guimaraes" data-project="gui-np4">
+  <article class="work-tile" data-category="photo" data-project="gui-np4">
     <div class="bgfx" style="background-image:url('assets/portfolio/guimaraes-np4/GUI_Shopping-18.jpg');"></div>
     <div class="tile-top">
       <span class="scope-pill">Fotografia de Loja</span>
-      <div class="arrow">↗</div>
+      <div class="arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
     </div>
     <div class="meta">
       <div class="cat">Guimarães Shopping</div>
@@ -989,11 +992,11 @@
   </article>
 
   <!-- 6. GUIMARÃES SHOPPING — FARMÁCIA VITÓRIA -->
-  <article class="work-tile" data-category="guimaraes" data-project="gui-farmacia">
+  <article class="work-tile" data-category="photo" data-project="gui-farmacia">
     <div class="bgfx" style="background-image:url('assets/portfolio/guimaraes-farmacia/GUI_Shopping-26.jpg');"></div>
     <div class="tile-top">
       <span class="scope-pill">Fotografia de Loja</span>
-      <div class="arrow">↗</div>
+      <div class="arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
     </div>
     <div class="meta">
       <div class="cat">Guimarães Shopping</div>
@@ -1002,11 +1005,11 @@
   </article>
 
   <!-- 7. TIME OUT MARKET x OHANA MARKET -->
-  <article class="work-tile" data-category="timeout" data-project="timeout">
+  <article class="work-tile" data-category="photo" data-project="timeout">
     <div class="bgfx" style="background-image:url('assets/portfolio/timeout/timeout-01.jpg');"></div>
     <div class="tile-top">
       <span class="scope-pill accent">Fotografia de Evento</span>
-      <div class="arrow">↗</div>
+      <div class="arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
     </div>
     <div class="meta">
       <div class="cat">Event &amp; Brand Photography · Porto</div>
@@ -1015,11 +1018,11 @@
   </article>
 
   <!-- 8. APARTMENTS PORTO -->
-  <article class="work-tile" data-category="realestate" data-project="apartments-porto">
+  <article class="work-tile" data-category="photo" data-project="apartments-porto">
     <div class="bgfx" style="background-image:url('assets/portfolio/apartments-porto/apartments-04.jpg');"></div>
     <div class="tile-top">
       <span class="scope-pill accent">Fotografia Imobiliária</span>
-      <div class="arrow">↗</div>
+      <div class="arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
     </div>
     <div class="meta">
       <div class="cat">Real Estate Photography · 7 Apartments · Porto</div>
@@ -1033,12 +1036,12 @@
 <div class="project-modal-backdrop" id="projectModalBackdrop" aria-hidden="true">
   <div class="project-modal" id="projectModalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-header">
-      <button class="modal-back-btn" id="modalBackBtn" aria-label="Back to all work">← Back to Work</button>
+      <button class="modal-back-btn" id="modalBackBtn" aria-label="Back to all work"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Work</button>
       <div class="modal-header-left">
         <span class="modal-header-title" id="modalTitle">Project</span>
         <span class="modal-badge" id="modalBadge">Category</span>
       </div>
-      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
     </div>
     <div class="modal-body" id="modalBody">
       <!-- Media First, Concise Text Second -->
@@ -1048,10 +1051,10 @@
 
 <!-- FULLSCREEN IMAGE LIGHTBOX -->
 <div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">✕</button>
-  <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous image">←</button>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+  <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
   <img id="lightboxImg" src="" alt="Project high-resolution view">
-  <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next image">→</button>
+  <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
   <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
 </div>
 
@@ -1079,6 +1082,8 @@
     return arr;
   }
 
+  var ARROW_NE_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>';
+
   var PROJECTS = {
     "prevoir": {
       title: "30 Anos PRÉVOIR em Portugal",
@@ -1093,8 +1098,8 @@
       images: [],
       note: "<strong>30 Anos PRÉVOIR em Portugal:</strong> Cobertura audiovisual da convenção comemorativa dos 30 anos da PRÉVOIR em Portugal, realizada na Alfândega do Porto. O foco do trabalho pedido pelo cliente foi a <strong>captação de imagem</strong> ao longo de todo o evento — desde as intervenções em palco e momentos institucionais até ao ambiente de gala e convívio. O vídeo recap apresentado acima é um <strong>mockup desenvolvido internamente pela Binox</strong> (não solicitado pelo cliente) com o objetivo de demonstrar a qualidade e versatilidade das imagens captadas.",
       links: [
-        { label: "Instagram Post ↗", url: "https://www.instagram.com/p/Dd4I5h6Culr/?utm_source=ig_web_copy_link&vrfl=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==", primary: true },
-        { label: "YouTube Recap ↗", url: "https://youtu.be/vyYyXtMjgLU", primary: false }
+        { label: "Instagram Post", url: "https://www.instagram.com/p/Dd4I5h6Culr/?utm_source=ig_web_copy_link&vrfl=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==", primary: true },
+        { label: "YouTube Recap", url: "https://youtu.be/vyYyXtMjgLU", primary: false }
       ]
     },
 
@@ -1107,7 +1112,7 @@
       images: [],
       note: "<strong>Legatum Gest — Manhãs de Investimento (Habitação):</strong> Vídeo resumo da conferência dedicada ao setor imobiliário e estratégias de investimento em habitação. Neste projeto foi-nos solicitada exclusivamente a <strong>edição e pós-produção de vídeo</strong> a partir do material bruto do evento, estruturando o ritmo narrativo, seleção dos melhores momentos dos painéis e tratamento visual para publicação oficial no LinkedIn da Legatum Gest.",
       links: [
-        { label: "LinkedIn Post ↗", url: "https://www.linkedin.com/posts/legatumgest-manhasdeinvestimento-habitacao-ugcPost-7468624035812290560-yPs2/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7468708359219757056&highlightedUpdateType=SOCIAL_SHARE&origin=SOCIAL_SHARE&utm_source=share&utm_medium=member_desktop&rcm=ACoAAD9vg2sBZXkUTCz7dnbFq5aDTJakdoT70ds", primary: true }
+        { label: "LinkedIn Post", url: "https://www.linkedin.com/posts/legatumgest-manhasdeinvestimento-habitacao-ugcPost-7468624035812290560-yPs2/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7468708359219757056&highlightedUpdateType=SOCIAL_SHARE&origin=SOCIAL_SHARE&utm_source=share&utm_medium=member_desktop&rcm=ACoAAD9vg2sBZXkUTCz7dnbFq5aDTJakdoT70ds", primary: true }
       ]
     },
 
@@ -1122,7 +1127,7 @@
       images: rangeImgs("assets/portfolio/guimaraes-exterior/GUI_Shopping-", 1, 4, 2, ".jpg"),
       note: "<strong>Guimarães Shopping — Momento Exterior:</strong> Sessão de fotografia arquitetónica e comercial focada na fachada principal e envolvente exterior do Guimarães Shopping. As imagens foram produzidas para reforçar a comunicação digital e redes sociais oficiais do centro comercial, destacando a identidade visual e presença do espaço.",
       links: [
-        { label: "Ver Post no Instagram ↗", url: "https://www.instagram.com/p/De4gyjYANiF/", primary: true }
+        { label: "Ver Post no Instagram", url: "https://www.instagram.com/p/De4gyjYANiF/", primary: true }
       ]
     },
 
@@ -1273,14 +1278,14 @@
     html += '<div class="yt-channel-bar">';
     html += '  <div class="yt-channel-left">';
     html += '    <div class="yt-channel-avatar"><img src="assets/logo.png" alt="Binox"></div>';
-    html += '    <div><div class="yt-channel-name">Binox Studio</div><div class="yt-channel-sub">Two Perspectives · One Vision</div></div>';
+    html += '    <div><div class="yt-channel-name">Binox Agency</div><div class="yt-channel-sub">Two Perspectives · One Vision</div></div>';
     html += '  </div>';
     html += '</div>';
     if (p.links && p.links.length) {
       html += '<div class="yt-actions-row">';
       p.links.forEach(function(lnk) {
         var pillCls = lnk.primary ? 'yt-action-pill primary' : 'yt-action-pill';
-        html += '<a class="' + pillCls + '" href="' + lnk.url + '" target="_blank" rel="noopener noreferrer">' + lnk.label + '</a>';
+        html += '<a class="' + pillCls + '" href="' + lnk.url + '" target="_blank" rel="noopener noreferrer">' + lnk.label + ' ' + ARROW_NE_SVG + '</a>';
       });
       html += '</div>';
     }
@@ -1301,7 +1306,7 @@
       p.igPosts.forEach(function(post) {
         html += '<div class="ig-post-card">';
         html += '<iframe src="https://www.instagram.com/p/' + post.code + '/embed/" scrolling="no" loading="lazy" allowtransparency="true"></iframe>';
-        html += '<a class="ig-post-link" href="' + post.url + '" target="_blank" rel="noopener noreferrer"><span>' + post.label + '</span><span>Ver ↗</span></a>';
+        html += '<a class="ig-post-link" href="' + post.url + '" target="_blank" rel="noopener noreferrer"><span>' + post.label + '</span><span>Ver ' + ARROW_NE_SVG + '</span></a>';
         html += '</div>';
       });
       html += '</div>';
@@ -1327,7 +1332,7 @@
         p.igPosts.forEach(function(post) {
           html += '<div class="ig-post-card">';
           html += '<iframe src="https://www.instagram.com/p/' + post.code + '/embed/" scrolling="no" loading="lazy" allowtransparency="true"></iframe>';
-          html += '<a class="ig-post-link" href="' + post.url + '" target="_blank" rel="noopener noreferrer"><span>' + post.label + '</span><span>Ver no Instagram ↗</span></a>';
+          html += '<a class="ig-post-link" href="' + post.url + '" target="_blank" rel="noopener noreferrer"><span>' + post.label + '</span><span>Ver no Instagram ' + ARROW_NE_SVG + '</span></a>';
           html += '</div>';
         });
         html += '</div>';
@@ -1354,7 +1359,7 @@
       html += '<div class="modal-links">';
       p.links.forEach(function(lnk) {
         var cls = lnk.primary ? 'btn solid' : 'btn';
-        html += '<a class="' + cls + '" href="' + lnk.url + '" target="_blank" rel="noopener noreferrer">' + lnk.label + '</a>';
+        html += '<a class="' + cls + '" href="' + lnk.url + '" target="_blank" rel="noopener noreferrer">' + lnk.label + ' ' + ARROW_NE_SVG + '</a>';
       });
       html += '</div>';
     }
@@ -1373,7 +1378,7 @@
       html += '    <span class="yt-next-pill">' + other.badge + '</span>';
       html += '  </div>';
       html += '  <div class="yt-next-meta">';
-      html += '    <div><h4>' + other.title + '</h4><span>Binox Studio · View Project</span></div>';
+      html += '    <div><h4>' + other.title + '</h4><span>Binox Agency · View Project</span></div>';
       html += '  </div>';
       html += '</div>';
     });

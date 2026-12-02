@@ -286,13 +286,10 @@
     flex-direction: column;
     justify-content: space-between;
     min-height: 240px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
   }
   .bento-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 40px rgba(10, 10, 11, 0.06);
-  }
-  .bento-card.featured {
     background: var(--blue);
     border-color: var(--blue);
     color: #fff;
@@ -311,8 +308,9 @@
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 36px;
+    transition: background 0.3s ease, color 0.3s ease;
   }
-  .bento-card.featured .bento-icon {
+  .bento-card:hover .bento-icon {
     background: rgba(255, 255, 255, 0.2);
     color: #fff;
   }
@@ -320,13 +318,18 @@
     font-size: 20px;
     margin-bottom: 10px;
     line-height: 1.25;
+    transition: color 0.3s ease;
+  }
+  .bento-card:hover h4 {
+    color: #fff;
   }
   .bento-card p {
     font-size: 14px;
     color: var(--muted);
     line-height: 1.6;
+    transition: color 0.3s ease;
   }
-  .bento-card.featured p {
+  .bento-card:hover p {
     color: rgba(255, 255, 255, 0.85);
   }
 
@@ -471,11 +474,11 @@
       
       <div class="about-hero-left">
         <span class="pill-tag">About Us</span>
-        <h1>About our studio</h1>
-        <p>Binox is a creative and strategic studio founded by twin brothers Tyler and Jonathan Claro in Porto. We bridge high-level marketing strategy with high-impact visual production so every project is built to perform.</p>
+        <h1>About our agency</h1>
+        <p>Binox is a creative and strategic agency founded by twin brothers Tyler and Jonathan Claro in Porto. We bridge high-level marketing strategy with high-impact visual production so every project is built to perform.</p>
         
         <div class="about-hero-actions">
-          <a href="index.html#contact" class="btn solid">Get Started →</a>
+          <a href="index.html#contact" class="btn solid">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
           <a href="work.html" class="btn">View Work</a>
         </div>
 
@@ -531,27 +534,27 @@
 
         <div class="check-grid">
           <div class="check-item">
-            <span class="check-icon">✓</span>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
             <span>Photo &amp; video production</span>
           </div>
           <div class="check-item">
-            <span class="check-icon">✓</span>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
             <span>Customized brand strategy</span>
           </div>
           <div class="check-item">
-            <span class="check-icon">✓</span>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
             <span>Event &amp; retail coverage</span>
           </div>
           <div class="check-item">
-            <span class="check-icon">✓</span>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
             <span>Post-production &amp; editing</span>
           </div>
           <div class="check-item">
-            <span class="check-icon">✓</span>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
             <span>Visual identity systems</span>
           </div>
           <div class="check-item">
-            <span class="check-icon">✓</span>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
             <span>Paid media &amp; digital growth</span>
           </div>
         </div>
@@ -575,7 +578,7 @@
     </div>
 
     <div class="bento-grid">
-      <div class="bento-card featured">
+      <div class="bento-card">
         <div class="bento-icon">01</div>
         <div>
           <h4>Strategy Before Execution</h4>
@@ -587,7 +590,7 @@
         <div class="bento-icon">02</div>
         <div>
           <h4>Excellence in Visual Craft</h4>
-          <p>From 4K event recaps to commercial store photography, every asset is lit, captured, and graded to studio standards.</p>
+          <p>From 4K event recaps to commercial store photography, every asset is lit, captured, and graded to the highest standards.</p>
         </div>
       </div>
 
