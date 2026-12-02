@@ -378,6 +378,8 @@
   };
 
   const syncToggleUI = (lang) => {
+    const formLang = document.getElementById('form-lang');
+    if (formLang) formLang.value = lang;
     const toggle = document.getElementById('lang-toggle');
     if (!toggle) return;
     toggle.setAttribute('data-lang', lang);

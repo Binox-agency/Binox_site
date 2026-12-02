@@ -1224,6 +1224,7 @@
           <h2>Have a project in mind?</h2>
           <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contact">
+            <input type="hidden" name="lang" id="form-lang" value="en">
             <input type="text" name="bot-field" style="display:none" tabindex="-1" autocomplete="off">
             <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" placeholder="Jane Doe" required></div>
             <div class="field"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" placeholder="jane@company.com" required></div>
@@ -1421,7 +1422,10 @@
     if (contactForm && submitBtn && successCard) {
       contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const isPt = window.BinoxI18n && window.BinoxI18n.getLang() === 'pt';
+        const isPt = (window.BinoxI18n && window.BinoxI18n.getLang() === 'pt') ||
+                     (document.documentElement.lang || '').toLowerCase().startsWith('pt');
+        const langInput = document.getElementById('form-lang');
+        if (langInput) langInput.value = isPt ? 'pt' : 'en';
         const originalText = submitBtn.textContent;
         submitBtn.textContent = isPt ? 'A enviar...' : 'Sending...';
         submitBtn.disabled = true;
