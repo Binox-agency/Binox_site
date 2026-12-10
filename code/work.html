@@ -921,9 +921,9 @@
     <p>Event coverage, commercial &amp; real estate photography, and post-production projects.</p>
     
     <div class="filter-bar" role="tablist" aria-label="Filter portfolio projects">
-      <button class="filter-btn active" data-filter="all">All (8)</button>
+      <button class="filter-btn active" data-filter="all">All (9)</button>
       <button class="filter-btn" data-filter="photo">Photo (6)</button>
-      <button class="filter-btn" data-filter="video">Video (2)</button>
+      <button class="filter-btn" data-filter="video">Video (3)</button>
     </div>
   </div>
 </section>
@@ -931,7 +931,20 @@
 <!-- WORK GRID FULL -->
 <div class="work-grid" id="workGrid">
 
-  <!-- 1. PRÉVOIR PORTUGAL -->
+  <!-- 1. FARMÁCIA MARTINS -->
+  <article class="work-tile" data-category="video" data-project="farmacia-martins">
+    <div class="bgfx" style="background-image:url('assets/portfolio/Farmacia%20Martins/cover.jpg');"></div>
+    <div class="tile-top">
+      <span class="scope-pill accent">Video Production · 2D Motion</span>
+      <div class="arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+    </div>
+    <div class="meta">
+      <div class="cat">Storefront Promotional Video · Chaves</div>
+      <h3>Farmácia Martins</h3>
+    </div>
+  </article>
+
+  <!-- 2. PRÉVOIR PORTUGAL -->
   <article class="work-tile" data-category="video" data-project="prevoir">
     <div class="bgfx" style="background-image:url('assets/portfolio/prevoir/cover.jpg');"></div>
     <div class="tile-top">
@@ -1091,6 +1104,22 @@
   var ARROW_NE_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>';
 
   var PROJECTS = {
+    "farmacia-martins": {
+      title: "Farmácia Martins — Storefront Promotional Video",
+      badge: "Video Production · 2D Motion Graphics",
+      videos: [
+        {
+          type: "mp4",
+          src: "assets/portfolio/Farmacia%20Martins/Edit-v2_(ComGrafismos).mp4",
+          poster: "assets/portfolio/Farmacia%20Martins/cover.jpg",
+          loop: true
+        }
+      ],
+      images: [],
+      note: "<strong>Farmácia Martins — Storefront Promotional Video:</strong> Video production and 2D motion graphics created for the street-facing window display of Farmácia Martins in Chaves. Designed for silent, continuous loop playback, the piece combines real-world pharmacy scenes with bold, high-contrast brand graphics to showcase over 60 years of community trust and core pharmaceutical services—including personalized medication management, health monitoring, and vaccination—capturing the attention of passersby at a glance.",
+      links: []
+    },
+
     "prevoir": {
       title: "30 Anos PRÉVOIR em Portugal",
       badge: "Captação de Imagem · Recap Mockup",
@@ -1231,6 +1260,7 @@
   var modalBackBtn = document.getElementById('modalBackBtn');
 
   var PROJECT_COVERS = {
+    "farmacia-martins": "assets/portfolio/Farmacia%20Martins/cover.jpg",
     "prevoir": "assets/portfolio/prevoir/cover.jpg",
     "legatum": "assets/portfolio/legatum/cover.jpg",
     "gui-exterior": "assets/portfolio/guimaraes-exterior/GUI_Shopping-01.jpg",
@@ -1271,7 +1301,7 @@
         } else if (v.type === 'youtube') {
           html += '<iframe src="' + v.src + '" title="' + p.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
         } else {
-          html += '<video controls preload="metadata" playsinline poster="' + (v.poster || '') + '"><source src="' + v.src + '" type="video/mp4"></video>';
+          html += '<video controls preload="metadata" playsinline' + (v.loop ? ' loop' : '') + ' poster="' + (v.poster || '') + '"><source src="' + v.src + '" type="video/mp4"></video>';
         }
         html += '</div>';
       });

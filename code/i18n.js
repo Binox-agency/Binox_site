@@ -35,6 +35,13 @@
     'Manhãs de Investimento · Video Editing': 'Manhãs de Investimento · Edição de Vídeo',
     'Commercial Photography · 4 Moments': 'Fotografia Comercial · 4 Momentos',
     'Event & Brand Photography · Porto': 'Fotografia de Evento & Marca · Porto',
+    'Video Production · 2D Motion Graphics': 'Produção de Vídeo · Motion Graphics 2D',
+    'Video Production · 2D Motion': 'Produção de Vídeo · Motion 2D',
+    'Storefront Promotional Video · Chaves': 'Vídeo Promocional de Montra · Chaves',
+    'Farmácia Martins — Storefront Promotional Video': 'Farmácia Martins — Vídeo Promocional de Montra',
+    'Farmácia Martins — Storefront Promotional Video:': 'Farmácia Martins — Vídeo Promocional de Montra:',
+    'Video production and 2D motion graphics created for the street-facing window display of Farmácia Martins in Chaves. Designed for silent, continuous loop playback, the piece combines real-world pharmacy scenes with bold, high-contrast brand graphics to showcase over 60 years of community trust and core pharmaceutical services—including personalized medication management, health monitoring, and vaccination—capturing the attention of passersby at a glance.':
+      'Produção de vídeo e motion graphics 2D criados para a montra de rua da Farmácia Martins, em Chaves. Pensado para reprodução contínua em loop e sem som, o vídeo combina cenas reais da farmácia com grafismos de marca marcantes e de elevado contraste para destacar mais de 60 anos de confiança na comunidade e os principais serviços farmacêuticos — incluindo gestão personalizada da medicação, monitorização de saúde e vacinação — captando a atenção de quem passa num instante.',
     'View all work': 'Ver todos os projetos',
 
     // Index — What We Offer
@@ -90,9 +97,9 @@
     'Everything we\'ve built, shaped by two perspectives.': 'Tudo o que construímos, moldado por duas perspetivas.',
     'Event coverage, commercial & real estate photography, and post-production projects.':
       'Cobertura de eventos, fotografia comercial e imobiliária, e projetos de pós-produção.',
-    'All (8)': 'Todos (8)',
+    'All (9)': 'Todos (9)',
     'Photo (6)': 'Fotografia (6)',
-    'Video (2)': 'Vídeo (2)',
+    'Video (3)': 'Vídeo (3)',
     'Event Coverage · Prévoir Portugal': 'Cobertura de Evento · Prévoir Portugal',
     'Event Coverage · Legatum Gest': 'Cobertura de Evento · Legatum Gest',
     'Real Estate Photography · 7 Apartments · Porto': 'Fotografia Imobiliária · 7 Apartamentos · Porto',
