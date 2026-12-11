@@ -27,7 +27,7 @@ const footerHTML = `
         <h5>Agency</h5>
         <a href="mailto:geral@binoxagency.com">geral@binoxagency.com</a>
         <a href="${footerHref("home", "#contact")}">Porto, Portugal</a>
-        <span class="footer-status"><span class="footer-dot"></span> Open for new projects</span>
+        <span class="footer-status"><span class="footer-dot"></span> Accepting work proposals</span>
       </div>
       <div class="footer-col">
         <h5>Socials</h5>

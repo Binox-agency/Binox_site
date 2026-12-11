@@ -4,6 +4,7 @@
 /blog.html    /blog       301!
 /about.html   /about      301!
 /article.html /article    301!
+/links.html   /links      301!
 
 /home         /index.html    200
 /work         /work.html     200
@@ -11,3 +12,4 @@
 /blog         /blog.html     200
 /about        /about.html    200
 /article      /article.html  200
+/links        /links.html    200

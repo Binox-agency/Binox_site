@@ -347,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!rawHref || rawHref.startsWith("http") || rawHref.startsWith("mailto:") || rawHref.startsWith("#")) return;
         const updated = rawHref
           .replace(/^\/?index\.html/, "/home")
-          .replace(/^\/?(work|services|blog|about|article)\.html/, "/$1");
+          .replace(/^\/?(work|services|blog|about|article|links)\.html/, "/$1");
         if (updated !== rawHref) {
           a.setAttribute("href", updated);
         }

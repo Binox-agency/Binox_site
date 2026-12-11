@@ -16,7 +16,7 @@
     'Creative & strategic agency in Porto. Two perspectives, one vision.': 'Agência criativa e estratégica no Porto. Duas perspetivas, uma visão.',
     'Sitemap': 'Mapa do Site',
     'Agency': 'Agência',
-    'Open for new projects': 'Disponíveis para novos projetos',
+    'Accepting work proposals': 'A aceitar propostas de trabalho',
     'Socials': 'Redes Sociais',
     'Start a project': 'Iniciar um projeto',
     '© 2026 Binox. Two perspectives, one vision.': '© 2026 Binox. Duas perspetivas, uma visão.',
@@ -219,7 +219,21 @@
     'Next Article': 'Artigo Seguinte',
     'Up Next · More Projects': 'A Seguir · Mais Projetos',
     'Two Perspectives · One Vision': 'Duas Perspetivas · Uma Visão',
-    'Binox Agency · View Project': 'Binox Agency · Ver Projeto'
+    'Binox Agency · View Project': 'Binox Agency · Ver Projeto',
+
+    // Links Hub Page (/links)
+    'Creative & strategic agency in Porto. Photo & video production, marketing strategy, branding, and digital growth.':
+      'Agência criativa e estratégica no Porto. Produção de foto & vídeo, estratégia de marketing, branding e crescimento digital.',
+    'Story & Craft': 'História & Ofício',
+    'Strategy & Systems': 'Estratégia & Sistemas',
+    'Explore & Connect': 'Explorar & Contactar',
+    'Official Website': 'Website Oficial',
+    'binoxagency.com — Portfolio, services & studio': 'binoxagency.com — Portfólio, serviços e agência',
+    '@binox.agency — Latest shoots & behind the scenes': '@binox.agency — Projetos recentes e bastidores',
+    'Call Us': 'Ligar',
+    'Send us a quick message right here and we\'ll reply shortly.':
+      'Envie-nos uma mensagem rápida aqui mesmo e responderemos em breve.',
+    'Link copied': 'Link copiado'
   };
 
   // Rich HTML replacements (elements with nested tags like <span> or <b>)
@@ -227,6 +241,10 @@
     {
       selector: '.hero-tag',
       pt: 'Duas perspetivas. <span class="half b">Uma visão.</span>'
+    },
+    {
+      selector: '.hub-tagline',
+      pt: 'Duas perspetivas. <span class="accent">Uma visão.</span>'
     },
     {
       selector: '#perspectives .offer-head h2',
@@ -248,7 +266,8 @@
     'Services — Binox': 'Serviços — Binox',
     'About — Binox': 'Sobre — Binox',
     'Blog — Binox': 'Jornal — Binox',
-    'Article — Binox Agency': 'Artigo — Binox Agency'
+    'Article — Binox Agency': 'Artigo — Binox Agency',
+    'Links — Binox': 'Contactos & Links — Binox'
   };
 
   // Marquee items (contain <b> and <span class="sep">/</span>)

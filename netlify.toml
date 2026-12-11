@@ -41,6 +41,12 @@
   force = true
 
 [[redirects]]
+  from = "/links.html"
+  to = "/links"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/home"
   to = "/index.html"
   status = 200
@@ -68,4 +74,9 @@
 [[redirects]]
   from = "/article"
   to = "/article.html"
+  status = 200
+
+[[redirects]]
+  from = "/links"
+  to = "/links.html"
   status = 200
