@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="image" href="assets/binox_blink.webp" fetchpriority="high">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Binox Agency">
@@ -86,7 +87,7 @@
     transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .preloader-video {
+  .preloader-media {
     width: clamp(260px, 32vw, 450px);
     height: auto;
     max-width: 90vw;
@@ -100,16 +101,6 @@
     opacity: 1;
     transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .preloader-video::-webkit-media-controls,
-  .preloader-video::-webkit-media-controls-enclosure,
-  .preloader-video::-webkit-media-controls-panel,
-  .preloader-video::-webkit-media-controls-play-button,
-  .preloader-video::-webkit-media-controls-start-playback-button {
-    display: none !important;
-    -webkit-appearance: none !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
 
   #preloader.hidden {
     opacity: 0 !important;
@@ -117,7 +108,7 @@
     pointer-events: none !important;
   }
 
-  #preloader.hidden .preloader-video {
+  #preloader.hidden .preloader-media {
     opacity: 0 !important;
     transform: scale(1.04) !important;
   }
@@ -1005,7 +996,7 @@
   }
   @media(max-width:480px){
     .hero-names{flex-direction:column;gap:8px;align-items:center;}
-    .preloader-video{width:min(72vw, 260px);}
+    .preloader-media{width:min(72vw, 260px);}
   }
 </style>
 </head>
@@ -1013,43 +1004,8 @@
 
 <!-- PRELOADER -->
 <div id="preloader">
-  <video id="preloader-video" class="preloader-video" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny">
-    <source src="assets/binox_blink.mp4?v=2" type="video/mp4">
-  </video>
+  <img id="preloader-media" class="preloader-media" src="assets/binox_blink.webp" data-src="assets/binox_blink.webp" alt="Binox" width="800" height="450" decoding="sync" fetchpriority="high">
 </div>
-<script>
-  (function() {
-    var vid = document.getElementById('preloader-video');
-    if (!vid) return;
-    vid.muted = true;
-    vid.defaultMuted = true;
-    vid.playsInline = true;
-    vid.controls = false;
-    vid.setAttribute('muted', '');
-    vid.setAttribute('playsinline', '');
-    vid.setAttribute('webkit-playsinline', '');
-    var tryPlay = function() {
-      if (!vid) return;
-      vid.muted = true;
-      if (vid.paused) {
-        var p = vid.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(function() {});
-        }
-      }
-    };
-    tryPlay();
-    vid.addEventListener('loadedmetadata', tryPlay);
-    vid.addEventListener('loadeddata', tryPlay);
-    vid.addEventListener('canplay', tryPlay);
-    window.addEventListener('pageshow', tryPlay);
-    document.addEventListener('visibilitychange', function() {
-      if (!document.hidden) tryPlay();
-    });
-    document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
-    document.addEventListener('click', tryPlay, { once: true, passive: true });
-  })();
-</script>
 
 <!-- NAV PLACEHOLDER -->
 <div id="navbar-placeholder"></div>
@@ -1318,7 +1274,7 @@
     document.body.style.overflowY = 'auto';
   } else {
     const preloader = document.getElementById('preloader');
-    const preloaderVid = document.getElementById('preloader-video');
+    const preloaderMedia = document.getElementById('preloader-media');
     let dismissScheduled = false;
 
     const triggerDismiss = (delayMs = 3000) => {
@@ -1327,12 +1283,13 @@
       schedulePreloaderDismiss(delayMs);
     };
 
-    if (preloaderVid) {
-      preloaderVid.muted = true;
-      preloaderVid.defaultMuted = true;
-      preloaderVid.playsInline = true;
-      preloaderVid.play().catch(() => {});
-      preloaderVid.addEventListener('playing', () => triggerDismiss(3000), { once: true });
+    if (preloaderMedia) {
+      if (preloaderMedia.complete && preloaderMedia.naturalWidth > 0) {
+        triggerDismiss(3000);
+      } else {
+        preloaderMedia.addEventListener('load', () => triggerDismiss(3000), { once: true });
+        preloaderMedia.addEventListener('error', () => triggerDismiss(0), { once: true });
+      }
     }
 
     if (document.readyState === 'complete') {
@@ -1340,7 +1297,7 @@
     } else {
       window.addEventListener('load', () => triggerDismiss(3000), { once: true });
     }
-    // Safety fallback so slow mobile connections or Low Power Mode never trap the user on the preloader
+    // Safety fallback so slow mobile connections never trap the user on the preloader
     setTimeout(() => triggerDismiss(0), 5500);
   }
 
@@ -1369,13 +1326,10 @@
         }
         const preloader = document.getElementById('preloader');
         if (preloader) {
-          const vid = preloader.querySelector('video');
-          if (vid) {
-            vid.muted = true;
-            vid.defaultMuted = true;
-            vid.playsInline = true;
-            vid.currentTime = 0;
-            vid.play().catch(() => {});
+          const media = preloader.querySelector('.preloader-media');
+          if (media) {
+            const baseSrc = media.dataset.src || 'assets/binox_blink.webp';
+            media.src = baseSrc + '?r=' + Date.now();
           }
           document.body.classList.remove('loaded');
           document.body.style.overflowY = 'hidden';

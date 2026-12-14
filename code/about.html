@@ -16,15 +16,13 @@
 <style>
   :root{
     --bg:#FFFFFF;
-    --bg-alt:#F5F6F9;
-    --card:#F0F0F2;
+    --bg-alt:#F7F7F9;
     --fg:#0A0A0B;
     --muted:#6B6C70;
     --blue:#2F5CFF;
-    --blue-dim:#DCE3FF;
     --line: rgba(10,10,11,0.10);
     --line-strong: rgba(10,10,11,0.22);
-    --maxw: 1280px;
+    --maxw: 1040px;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -35,44 +33,36 @@
     font-weight:300;
     line-height:1.5;
     overflow-x:hidden;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
   }
+  main{flex:1;}
   ::selection{background:var(--blue);color:#fff;}
-  a{color:inherit;text-decoration:none; cursor: pointer;}
+  a{color:inherit;text-decoration:none;cursor:pointer;}
   img{display:block;max-width:100%;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
 
   h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.02em;}
 
-  /* Pill Tag (like "ABOUT US" in reference) */
-  .pill-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--fg);
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    padding: 7px 16px;
-    border-radius: 100px;
-    margin-bottom: 20px;
-  }
-
-  .btn{
-    display:inline-flex;align-items:center;gap:10px;
+  .eyebrow{
     font-family:'JetBrains Mono',monospace;
-    font-size:12px;letter-spacing:0.05em;text-transform:uppercase;
-    padding:14px 26px;border:1px solid var(--line-strong);
-    border-radius:100px;
-    transition:all .35s cubic-bezier(.16,1,.3,1);
-    background:var(--bg);color:var(--fg);cursor:pointer;font-weight:500;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--blue);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
   }
-  .btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
-  .btn.solid{background:var(--blue);border-color:var(--blue);color:#fff;}
-  .btn.solid:hover{background:var(--fg);border-color:var(--fg);color:#fff;}
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--blue);
+    display:inline-block;
+  }
 
   /* ===== NAV STYLES FOR JS INJECTION ===== */
   header{
@@ -93,318 +83,55 @@
   nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--fg);transition:width .3s ease;}
   nav a:hover::after{width:100%;}
 
-  /* ===== SECTION 1: TOP ROUNDED HERO CARD (TEXT + BUTTONS + 3 STATS LEFT, PHOTO RIGHT) ===== */
-  .about-top-sec {
-    padding: 130px 0 40px;
+  /* ===== ABOUT CONTENT ===== */
+  .about-sec{
+    padding:170px 0 120px;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 20%, rgba(47,92,255,0.045), transparent 60%),
+      var(--bg);
   }
-  .about-hero-card {
-    background: var(--bg-alt);
-    border-radius: 28px;
-    padding: 56px;
-    display: grid;
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 56px;
-    align-items: center;
-    border: 1px solid var(--line);
+  .about-intro{
+    max-width:740px;
   }
-  .about-hero-left h1 {
-    font-size: clamp(36px, 4.5vw, 54px);
-    line-height: 1.08;
-    margin-bottom: 18px;
+  .about-intro h1{
+    font-size:clamp(36px, 5vw, 60px);
+    line-height:1.08;
+    margin-bottom:24px;
   }
-  .about-hero-left p {
-    font-size: 16px;
-    color: var(--muted);
-    line-height: 1.65;
-    max-width: 520px;
-    margin-bottom: 28px;
-  }
-  .about-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 36px;
-  }
-  .about-inline-stats {
-    padding-top: 32px;
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .inline-stat .num {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(30px, 3.4vw, 42px);
-    font-weight: 600;
-    color: var(--fg);
-    line-height: 1.05;
-    margin-bottom: 6px;
-    letter-spacing: -0.02em;
-  }
-  .inline-stat .lbl {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.4;
+  .about-intro p{
+    font-size:18px;
+    color:var(--muted);
+    line-height:1.7;
   }
 
-  /* Portrait Photo Card with subtle name badge */
-  .portrait-card {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 4.3;
-    border-radius: 22px;
-    overflow: hidden;
-    background: var(--card);
-    border: 1px solid var(--line-strong);
-    box-shadow: 0 20px 50px rgba(10, 10, 11, 0.08);
+  .about-columns{
+    margin-top:64px;
+    padding-top:48px;
+    border-top:1px solid var(--line);
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:56px;
   }
-  .portrait-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  .about-col-label{
+    display:block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin-bottom:14px;
   }
-  .portrait-card:hover img {
-    transform: scale(1.04);
+  .about-col h2{
+    font-size:24px;
+    line-height:1.25;
+    margin-bottom:12px;
+    color:var(--fg);
   }
-  .portrait-badge {
-    position: absolute;
-    left: 18px;
-    right: 18px;
-    bottom: 18px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(10, 10, 11, 0.12);
-    border-radius: 14px;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .portrait-badge strong {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--fg);
-    display: block;
-    line-height: 1.2;
-  }
-  .portrait-badge span {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--blue);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-
-  /* ===== SECTION 2: SECOND PORTRAIT LEFT + EXPERTISE & CHECKLIST RIGHT ===== */
-  .about-expertise-sec {
-    padding: 70px 0 90px;
-  }
-  .about-expertise-grid {
-    display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: 64px;
-    align-items: center;
-    padding: 0 16px;
-  }
-  .about-expertise-right h2 {
-    font-size: clamp(30px, 3.8vw, 44px);
-    line-height: 1.12;
-    margin-bottom: 18px;
-  }
-  .about-expertise-right p {
-    font-size: 16px;
-    color: var(--muted);
-    line-height: 1.65;
-    margin-bottom: 32px;
-    max-width: 540px;
-  }
-  .check-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px 24px;
-  }
-  .check-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--blue);
-  }
-  .check-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--blue);
-    color: #fff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  /* ===== SECTION 3: PHILOSOPHY / BENTO CARDS (1 BLUE FEATURED + LIGHT CARDS) ===== */
-  .about-bento-sec {
-    padding: 80px 0 110px;
-    border-top: 1px solid var(--line);
-  }
-  .bento-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 40px;
-    margin-bottom: 48px;
-    flex-wrap: wrap;
-  }
-  .bento-header-left {
-    max-width: 520px;
-  }
-  .bento-header-left h2 {
-    font-size: clamp(30px, 3.8vw, 44px);
-    line-height: 1.12;
-  }
-  .bento-header-right {
-    max-width: 420px;
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .bento-card {
-    background: var(--bg-alt);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 36px 32px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 240px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-  }
-  .bento-card:hover {
-    transform: translateY(-4px);
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #fff;
-    box-shadow: 0 20px 50px rgba(47, 92, 255, 0.22);
-  }
-  .bento-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--blue);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 36px;
-    transition: background 0.3s ease, color 0.3s ease;
-  }
-  .bento-card:hover .bento-icon {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
-  }
-  .bento-card h4 {
-    font-size: 20px;
-    margin-bottom: 10px;
-    line-height: 1.25;
-    transition: color 0.3s ease;
-  }
-  .bento-card:hover h4 {
-    color: #fff;
-  }
-  .bento-card p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.6;
-    transition: color 0.3s ease;
-  }
-  .bento-card:hover p {
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  /* ===== BRANDS LOGO CAROUSEL ===== */
-  .brands-carousel-sec {
-    padding: 80px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
-    overflow: hidden;
-  }
-  .brands-carousel-header {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-  .brands-carousel-header h2 {
-    font-size: clamp(26px, 3.5vw, 38px);
-  }
-  .brands-marquee-outer {
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-    padding: 10px 0;
-    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  }
-  .brands-marquee-track {
-    display: flex;
-    gap: 20px;
-    width: max-content;
-    animation: brandsScroll 40s linear infinite;
-  }
-  .brands-marquee-outer:hover .brands-marquee-track {
-    animation-play-state: paused;
-  }
-  @keyframes brandsScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  .brand-logo-pill {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 26px;
-    background: var(--bg-alt);
-    border: 1px solid var(--line-strong);
-    border-radius: 100px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--fg);
-    white-space: nowrap;
-  }
-  .brand-logo-pill .dot-mark {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--blue);
-    flex-shrink: 0;
-  }
-
-  /* ===== CTA BAND ===== */
-  .cta-band {
-    padding: 100px 0;
-    text-align: center;
-    background: var(--bg-alt);
-  }
-  .cta-band h2 {
-    font-size: clamp(32px, 5vw, 52px);
-    margin-bottom: 28px;
+  .about-col p{
+    font-size:15.5px;
+    color:var(--muted);
+    line-height:1.7;
   }
 
   /* ===== FOOTER STYLES FOR JS INJECTION ===== */
@@ -417,51 +144,19 @@
   .footer-bottom{display:flex;justify-content:space-between;padding-top:16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;flex-wrap:wrap;gap:14px;}
 
   /* ===== RESPONSIVE ===== */
-  @media(max-width:1024px){
-    .about-hero-card{padding:40px 32px;gap:36px;}
-    .about-expertise-grid{gap:40px;padding:0;}
-    .bento-grid{grid-template-columns:repeat(2, 1fr);}
-  }
   @media(max-width:768px){
     header{padding:14px 20px;}
     .wrap{padding:0 20px;}
-    .about-top-sec{padding:92px 0 24px;}
-    .about-hero-card{
+    .about-sec{padding:120px 0 80px;}
+    .about-intro h1{font-size:clamp(30px, 8.5vw, 42px);}
+    .about-intro p{font-size:16px;}
+    .about-columns{
+      margin-top:44px;
+      padding-top:36px;
       grid-template-columns:1fr;
-      padding:28px 22px;
-      border-radius:22px;
-      gap:28px;
+      gap:36px;
     }
-    .about-hero-left h1{font-size:clamp(30px, 8vw, 40px);}
-    .about-hero-left p{font-size:15px;margin-bottom:22px;}
-    .about-hero-actions{margin-bottom:24px;}
-    .about-inline-stats{padding-top:22px;gap:12px;}
-    .inline-stat .num{font-size:26px;}
-    .inline-stat .lbl{font-size:11.5px;}
-    .about-expertise-sec{padding:44px 0 60px;}
-    .about-expertise-grid{
-      grid-template-columns:1fr;
-      gap:28px;
-    }
-    .about-expertise-grid .portrait-card{
-      order:2;
-    }
-    .about-expertise-right{
-      order:1;
-    }
-    .check-grid{
-      grid-template-columns:1fr;
-      gap:12px;
-    }
-    .about-bento-sec{padding:56px 0 72px;}
-    .bento-header{margin-bottom:32px;gap:16px;}
-    .bento-grid{grid-template-columns:1fr;gap:16px;}
-    .bento-card{padding:28px 24px;min-height:auto;}
-    .bento-icon{margin-bottom:20px;}
-    .brands-carousel-sec{padding:56px 0;}
-    .brand-logo-pill{padding:12px 20px;font-size:13px;}
-    .cta-band{padding:68px 0;}
-    .cta-band .btn{width:100%;max-width:300px;justify-content:center;}
+    .about-col h2{font-size:22px;}
     .footer-cols{gap:24px;flex-wrap:wrap;}
     .footer-top{flex-direction:column;}
   }
@@ -472,195 +167,31 @@
 <!-- NAV PLACEHOLDER -->
 <div id="navbar-placeholder"></div>
 
-<!-- SECTION 1: HERO CARD WITH STATS & PORTRAIT 1 -->
-<section class="about-top-sec">
-  <div class="wrap">
-    <div class="about-hero-card">
-      
-      <div class="about-hero-left">
-        <span class="pill-tag">About Us</span>
-        <h1>About our agency</h1>
-        <p>Binox is a creative and strategic agency founded by twin brothers Tyler and Jonathan Claro in Porto. We bridge high-level marketing strategy with high-impact visual production so every project is built to perform.</p>
-        
-        <div class="about-hero-actions">
-          <a href="index.html#contact" class="btn solid">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-          <a href="work.html" class="btn">View Work</a>
+<main>
+  <section class="about-sec">
+    <div class="wrap">
+      <div class="about-intro">
+        <div class="eyebrow">About Us</div>
+        <h1>A creative and strategic agency built by twin brothers.</h1>
+        <p>Based in Porto, Binox brings audiovisual production and marketing strategy together under one roof. We work directly with brands and businesses to create high-impact visual work backed by clear positioning and built to perform.</p>
+      </div>
+
+      <div class="about-columns">
+        <div class="about-col">
+          <span class="about-col-label">01 · Production &amp; Craft</span>
+          <h2>Photo, video, and visual direction</h2>
+          <p>We handle cinematography, commercial photography, event coverage, and post-production—crafting sharp visual assets that bring each brand story to life.</p>
         </div>
 
-        <div class="about-inline-stats">
-          <div class="inline-stat">
-            <div class="num">100%</div>
-            <div class="lbl">Strategy-to-production alignment</div>
-          </div>
-          <div class="inline-stat">
-            <div class="num">20+</div>
-            <div class="lbl">Brands &amp; businesses worked with</div>
-          </div>
-          <div class="inline-stat">
-            <div class="num">50+</div>
-            <div class="lbl">Real-world projects delivered</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="portrait-card">
-        <img src="assets/tyler_foto.jpeg" alt="Tyler Claro — Strategy & Growth">
-        <div class="portrait-badge">
-          <div>
-            <strong>Tyler Claro</strong>
-            <span>Perspective 01 · Strategy &amp; Growth</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 2: PORTRAIT 2 LEFT + EXPERTISE & CHECKLIST RIGHT -->
-<section class="about-expertise-sec">
-  <div class="wrap">
-    <div class="about-expertise-grid">
-
-      <div class="portrait-card">
-        <img src="assets/jon_foto.jpeg" alt="Jonathan Claro — Story & Craft">
-        <div class="portrait-badge">
-          <div>
-            <strong>Jonathan Claro</strong>
-            <span>Perspective 02 · Story &amp; Craft</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-expertise-right">
-        <span class="pill-tag">Two Perspectives</span>
-        <h2>Unlock our dual expertise to drive success across industries.</h2>
-        <p>Every brief passes between two complementary lenses — pairing Tyler's marketing management and funnel strategy (IPAM Porto) with Jonathan's cinematography, photography, and visual direction (UMAIA).</p>
-
-        <div class="check-grid">
-          <div class="check-item">
-            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-            <span>Photo &amp; video production</span>
-          </div>
-          <div class="check-item">
-            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-            <span>Customized brand strategy</span>
-          </div>
-          <div class="check-item">
-            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-            <span>Event &amp; retail coverage</span>
-          </div>
-          <div class="check-item">
-            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-            <span>Post-production &amp; editing</span>
-          </div>
-          <div class="check-item">
-            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-            <span>Visual identity systems</span>
-          </div>
-          <div class="check-item">
-            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-            <span>Paid media &amp; digital growth</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 3: PHILOSOPHY & PILLARS BENTO CARDS -->
-<section class="about-bento-sec">
-  <div class="wrap">
-    <div class="bento-header">
-      <div class="bento-header-left">
-        <span class="pill-tag">Our Pillars</span>
-        <h2>Our approach: key principles that shape our work</h2>
-      </div>
-      <div class="bento-header-right">
-        Discover the core principles behind every Binox project. Each deliverable reflects our commitment to strategic clarity and visual excellence.
-      </div>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento-card">
-        <div class="bento-icon">01</div>
-        <div>
-          <h4>Strategy Before Execution</h4>
-          <p>We map out positioning, audience, and objectives first so every frame we shoot serves a clear commercial goal.</p>
-        </div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-icon">02</div>
-        <div>
-          <h4>Excellence in Visual Craft</h4>
-          <p>From 4K event recaps to commercial store photography, every asset is lit, captured, and graded to the highest standards.</p>
-        </div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-icon">03</div>
-        <div>
-          <h4>Direct Founder Partnership</h4>
-          <p>No bloated agency layers. You work directly with both brothers from initial discovery to final delivery.</p>
+        <div class="about-col">
+          <span class="about-col-label">02 · Strategy &amp; Growth</span>
+          <h2>Marketing strategy and digital growth</h2>
+          <p>We map out brand positioning, content strategy, and digital acquisition so every campaign and deliverable is grounded in clear commercial goals.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- BRANDS CAROUSEL MARQUEE -->
-<section class="brands-carousel-sec">
-  <div class="wrap">
-    <div class="brands-carousel-header">
-      <span class="pill-tag">Clients &amp; Collaborations</span>
-      <h2>Trusted by brands, companies, and networks.</h2>
-    </div>
-  </div>
-
-  <div class="brands-marquee-outer">
-    <div class="brands-marquee-track">
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Farmácia Martins</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> ClaroAuto</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Prévoir Portugal</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Legatum Gest</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Guimarães Shopping</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Time Out Market Porto</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Insertpage / PointWatch</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> RCR Home Services</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Super Bock Group</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Papillin Cosmetics</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Quinta do Monteverde</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Ohana Market</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Apartments Porto</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Station Productions</div>
-
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Farmácia Martins</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> ClaroAuto</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Prévoir Portugal</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Legatum Gest</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Guimarães Shopping</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Time Out Market Porto</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Insertpage / PointWatch</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> RCR Home Services</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Super Bock Group</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Papillin Cosmetics</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Quinta do Monteverde</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Ohana Market</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Apartments Porto</div>
-      <div class="brand-logo-pill"><span class="dot-mark"></span> Station Productions</div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<div class="cta-band">
-  <div class="wrap">
-    <h2>Ready to partner with us?</h2>
-    <a href="index.html#contact" class="btn solid">Get in touch</a>
-  </div>
-</div>
+  </section>
+</main>
 
 <!-- FOOTER PLACEHOLDER -->
 <div id="footer-placeholder"></div>

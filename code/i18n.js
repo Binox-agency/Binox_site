@@ -147,43 +147,18 @@
 
     // About Page
     'About Us': 'Sobre Nós',
-    'About our agency': 'Sobre a nossa agência',
-    'Binox is a creative and strategic agency founded by twin brothers Tyler and Jonathan Claro in Porto. We bridge high-level marketing strategy with high-impact visual production so every project is built to perform.':
-      'A Binox é uma agência criativa e estratégica fundada pelos irmãos gémeos Tyler e Jonathan Claro no Porto. Unimos estratégia de marketing de alto nível com produção visual de forte impacto para que cada projeto seja construído para gerar resultados.',
-    'Get Started': 'Começar Projeto',
-    'View Work': 'Ver Projetos',
-    'Strategy-to-production alignment': 'Alinhamento entre estratégia e produção',
-    'Brands & businesses worked with': 'Marcas e empresas com quem trabalhámos',
-    'Real-world projects delivered': 'Projetos reais entregues',
-    'Perspective 01 · Strategy & Growth': 'Perspetiva 01 · Estratégia & Crescimento',
-    'Perspective 02 · Story & Craft': 'Perspetiva 02 · História & Ofício',
-    'Two Perspectives': 'Duas Perspetivas',
-    'Unlock our dual expertise to drive success across industries.':
-      'Combine a nossa dupla especialização para impulsionar o sucesso em qualquer setor.',
-    'Every brief passes between two complementary lenses — pairing Tyler\'s marketing management and funnel strategy (IPAM Porto) with Jonathan\'s cinematography, photography, and visual direction (UMAIA).':
-      'Cada briefing passa por duas lentes complementares — combinando a gestão de marketing e estratégia de funis do Tyler (IPAM Porto) com a cinematografia, fotografia e direção visual do Jonathan (UMAIA).',
-    'Photo & video production': 'Produção de foto e vídeo',
-    'Customized brand strategy': 'Estratégia de marca à medida',
-    'Event & retail coverage': 'Cobertura de eventos e retalho',
-    'Post-production & editing': 'Pós-produção e edição',
-    'Visual identity systems': 'Sistemas de identidade visual',
-    'Paid media & digital growth': 'Publicidade paga e crescimento digital',
-    'Our Pillars': 'Os Nossos Pilares',
-    'Our approach: key principles that shape our work': 'A nossa abordagem: princípios essenciais que moldam o nosso trabalho',
-    'Discover the core principles behind every Binox project. Each deliverable reflects our commitment to strategic clarity and visual excellence.':
-      'Conheça os princípios fundamentais por detrás de cada projeto da Binox. Cada entrega reflete o nosso compromisso com a clareza estratégica e a excelência visual.',
-    'Strategy Before Execution': 'Estratégia Antes da Execução',
-    'We map out positioning, audience, and objectives first so every frame we shoot serves a clear commercial goal.':
-      'Definimos primeiro o posicionamento, o público e os objetivos para que cada plano captado sirva uma meta comercial clara.',
-    'Excellence in Visual Craft': 'Excelência no Ofício Visual',
-    'From 4K event recaps to commercial store photography, every asset is lit, captured, and graded to the highest standards.':
-      'De vídeos resumo de eventos em 4K a fotografia comercial de loja, cada ativo é iluminado, captado e tratado aos mais altos padrões.',
-    'Direct Founder Partnership': 'Parceria Direta com os Fundadores',
-    'No bloated agency layers. You work directly with both brothers from initial discovery to final delivery.':
-      'Sem camadas burocráticas de agência. Trabalha diretamente com os dois irmãos desde o diagnóstico inicial até à entrega final.',
-    'Clients & Collaborations': 'Clientes & Colaborações',
-    'Trusted by brands, companies, and networks.': 'Com a confiança de marcas, empresas e redes.',
-    'Ready to partner with us?': 'Pronto para trabalhar connosco?',
+    'A creative and strategic agency built by twin brothers.':
+      'Uma agência criativa e estratégica criada por irmãos gémeos.',
+    'Based in Porto, Binox brings audiovisual production and marketing strategy together under one roof. We work directly with brands and businesses to create high-impact visual work backed by clear positioning and built to perform.':
+      'Sediada no Porto, a Binox reúne produção audiovisual e estratégia de marketing num só lugar. Trabalhamos diretamente com marcas e empresas para criar trabalho visual de alto impacto, sustentado por um posicionamento claro e pensado para gerar resultados.',
+    '01 · Production & Craft': '01 · Produção & Ofício',
+    'Photo, video, and visual direction': 'Fotografia, vídeo e direção visual',
+    'We handle cinematography, commercial photography, event coverage, and post-production—crafting sharp visual assets that bring each brand story to life.':
+      'Tratamos da cinematografia, fotografia comercial, cobertura de eventos e pós-produção — criando ativos visuais precisos que dão vida à história de cada marca.',
+    '02 · Strategy & Growth': '02 · Estratégia & Crescimento',
+    'Marketing strategy and digital growth': 'Estratégia de marketing e crescimento digital',
+    'We map out brand positioning, content strategy, and digital acquisition so every campaign and deliverable is grounded in clear commercial goals.':
+      'Definimos o posicionamento de marca, a estratégia de conteúdo e a aquisição digital para que cada campanha e entrega assente em objetivos comerciais claros.',
 
     // Blog & Article Pages
     'Journal': 'Jornal',
